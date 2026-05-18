@@ -3,47 +3,63 @@ import Link from "next/link";
 export function Nav() {
   return (
     <nav
-      className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-paper-3 bg-paper/85 px-8 backdrop-blur-md"
-      style={{ borderColor: "var(--color-paper-3)", background: "rgba(246,245,240,0.82)" }}
+      className="sticky top-0 z-40 border-b backdrop-blur-md"
+      style={{ borderColor: "var(--color-paper-3)", background: "rgba(246,245,240,0.88)" }}
     >
-      <Link href="/" className="select-none">
-        <span
-          className="font-serif text-[22px] leading-none tracking-[-0.02em] text-ink"
-          style={{ fontFamily: "var(--font-serif)" }}
-        >
-          Stock
-          <span style={{ color: "var(--color-green-deep)" }}>Geeks</span>
-        </span>
-      </Link>
-
-      <div className="hidden items-center gap-6 md:flex">
-        <NavLink href="#dashboard">Dashboard</NavLink>
-        <NavLink href="#reports">Reports</NavLink>
-        <NavLink href="#courses">Courses</NavLink>
-        <NavLink href="#pricing">Pricing</NavLink>
-      </div>
-
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          className="hidden h-8 rounded-md border px-3 text-[12px] text-ink-2 transition-colors hover:text-ink sm:inline-flex sm:items-center"
-          style={{ borderColor: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
-        >
-          Log in
-        </button>
-        <a
-          href="#newsletter"
-          className="group relative inline-flex h-8 items-center overflow-hidden rounded-md px-4 text-[12px] font-medium text-paper transition-transform active:scale-[0.97]"
-          style={{ background: "var(--color-ink)", color: "var(--color-paper)" }}
-        >
+      <div
+        className="mx-auto flex h-14 items-center justify-between px-8"
+        style={{ maxWidth: "var(--container-max)" }}
+      >
+        <Link href="/" className="flex items-center gap-2 select-none">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden>
+            <path
+              d="M5 8 L11.5 19 L14 15.5 L16.5 19 L23 8"
+              stroke="var(--color-green-deep)"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           <span
-            aria-hidden
-            className="absolute inset-0 -z-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0"
-            style={{ background: "var(--color-green-deep)" }}
-          />
-          <span className="relative z-10">Start free →</span>
-        </a>
+            className="text-[15px] font-bold tracking-[0.06em]"
+            style={{ color: "var(--color-ink)" }}
+          >
+            STOCK<span style={{ color: "var(--color-green-deep)" }}>GEEKS</span>
+          </span>
+        </Link>
+
+        <div className="hidden items-center gap-7 md:flex">
+          <NavLink href="#dashboard">Dashboard</NavLink>
+          <NavLink href="#reports">Reports</NavLink>
+          <NavLink href="#courses">Courses</NavLink>
+          <NavLink href="#pricing">Pricing</NavLink>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <a
+            href="#newsletter"
+            className="hidden h-9 items-center rounded-md border px-4 text-[12.5px] font-medium transition-colors duration-200 hover:border-[color:var(--color-ink)] hover:text-[color:var(--color-ink)] sm:inline-flex"
+            style={{ borderColor: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
+          >
+            Log in
+          </a>
+          <a
+            href="#newsletter"
+            className="nav-cta inline-flex h-9 items-center rounded-md px-4 text-[12.5px] font-medium transition-colors duration-200 active:scale-[0.97]"
+          >
+            Start free →
+          </a>
+        </div>
       </div>
+      <style>{`
+        .nav-cta {
+          background: var(--color-ink);
+          color: var(--color-paper);
+        }
+        .nav-cta:hover {
+          background: var(--color-green-deep);
+        }
+      `}</style>
     </nav>
   );
 }
@@ -52,15 +68,15 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <a
       href={href}
-      className="group relative text-[13px] transition-colors"
+      className="group relative text-[13px] font-medium transition-colors"
       style={{ color: "var(--color-ink-2)" }}
     >
-      <span className="transition-colors group-hover:text-[color:var(--color-ink)]">
+      <span className="transition-colors duration-200 group-hover:text-[color:var(--color-ink)]">
         {children}
       </span>
       <span
         aria-hidden
-        className="absolute -bottom-1 left-0 h-px w-0 transition-[width] duration-300 ease-out group-hover:w-full"
+        className="absolute -bottom-1 left-0 h-[1.5px] w-0 rounded-full transition-[width] duration-300 ease-out group-hover:w-full"
         style={{ background: "var(--color-green-deep)" }}
       />
     </a>

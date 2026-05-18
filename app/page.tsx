@@ -4,6 +4,7 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { Nav } from "@/components/nav";
 import { TickerBar } from "@/components/ticker-bar";
 import { Hero } from "@/components/hero";
+import { BullWalk } from "@/components/bull-walk";
 import { PinnedPreview } from "@/components/pinned-preview";
 import { StatsStrip } from "@/components/stats-strip";
 import { FeatureRows } from "@/components/feature-rows";
@@ -23,6 +24,7 @@ export default function Home() {
         <Nav />
         <TickerBar />
         <Hero />
+        <BullWalk />
         <PinnedPreview />
         <StatsStrip />
         <FeatureRows />
