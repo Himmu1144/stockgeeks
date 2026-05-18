@@ -22,37 +22,45 @@ export const TICKERS: Ticker[] = [
 
 export type InsiderTransaction = {
   company: string;
+  ticker: string;
   type: "BUY" | "SELL";
   role: "Promoter" | "Director" | "Founder";
   detail: string;
   value: string;
   date: string;
+  time: string;
 };
 
 export const INSIDER_FEED: InsiderTransaction[] = [
   {
     company: "Tata Motors",
+    ticker: "TATAMOTORS",
     type: "BUY",
     role: "Promoter",
     detail: "Tata Sons · 12.4L sh @ ₹948 · +2.1% stake",
     value: "+₹117.6 Cr",
     date: "28 Apr",
+    time: "NOW",
   },
   {
     company: "Waaree Energies",
+    ticker: "WAAREEENG",
     type: "BUY",
     role: "Promoter",
     detail: "H. Doshi · 3L sh @ ₹2,460 · Creeping",
     value: "+₹73.8 Cr",
     date: "25 Apr",
+    time: "2H",
   },
   {
-    company: "Zomato Ltd",
+    company: "Zomato",
+    ticker: "ZOMATO",
     type: "SELL",
     role: "Founder",
     detail: "D. Goyal · 50L sh @ ₹216 · ESOP",
-    value: "−₹108 Cr",
+    value: "−₹108.0 Cr",
     date: "26 Apr",
+    time: "4H",
   },
 ];
 

@@ -151,32 +151,46 @@ export function PinnedPreview() {
             >
               {/* Top bar shared across phases */}
               <div className="mb-3 flex items-center justify-between">
-                <div
-                  className="text-[13px]"
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    color: "rgba(208,203,192,0.95)",
-                  }}
-                >
-                  Stock
-                  <span style={{ color: "var(--color-green)" }}>Geeks</span>
+                <div className="flex items-center gap-3">
+                  <span
+                    className="inline-flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.14em]"
+                    style={{ color: "#fff" }}
+                  >
+                    <svg width="16.5" height="16.5" viewBox="0 0 28 28" fill="none" aria-hidden>
+                      <path d="M5 8 L11.5 19 L14 15.5 L16.5 19 L23 8" stroke="#1AFF5C" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    STOCK&nbsp;GEEKS
+                  </span>
+                  <span
+                    className="rounded-[3px] border px-1.5 py-[3px] text-[9px] tracking-[0.18em]"
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      color: "rgba(255,255,255,0.3)",
+                      borderColor: "rgba(255,255,255,0.08)",
+                    }}
+                  >
+                    DESK · LIVE
+                  </span>
                 </div>
-                <div
-                  className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.08em]"
+                <span
+                  className="flex items-center gap-1.5 text-[10px] tracking-[0.18em]"
                   style={{
                     fontFamily: "var(--font-mono)",
-                    color: "var(--color-green)",
+                    color: "rgba(255,255,255,0.55)",
                   }}
                 >
-                  <span
-                    className="size-1.5 rounded-full"
-                    style={{
-                      background: "var(--color-green)",
-                      animation: "pulse-dot 2s ease-in-out infinite",
-                    }}
-                  />
-                  Live
-                </div>
+                  <span className="relative inline-flex size-2">
+                    <span
+                      className="absolute inset-0 rounded-full"
+                      style={{ background: "rgb(26,255,92)", animation: "pulse-dot 1.6s ease-out infinite" }}
+                    />
+                    <span
+                      className="absolute inset-[2px] rounded-full"
+                      style={{ background: "rgb(26,255,92)", boxShadow: "0 0 8px rgb(26,255,92)" }}
+                    />
+                  </span>
+                  REAL-TIME
+                </span>
               </div>
 
               {/* Phase content */}

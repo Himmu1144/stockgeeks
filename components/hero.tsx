@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { DashboardPreview } from "./dashboard-preview";
 import { MagneticButton } from "./magnetic-button";
 import { HeroBgChart } from "./hero-bg-chart";
+import { TiltCard } from "./tilt-card";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -80,25 +81,12 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <MagneticButton>
-              <a
-                href="#newsletter"
-                className="group relative inline-flex h-12 items-center overflow-hidden rounded-md px-6 text-[14px] font-medium transition-transform active:scale-[0.98]"
-                style={{
-                  background: "var(--color-ink)",
-                  color: "var(--color-paper)",
-                }}
-              >
-                <span
-                  aria-hidden
-                  className="absolute inset-0 -z-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0"
-                  style={{ background: "var(--color-green-deep)" }}
-                />
-                <span className="relative z-10">
-                  Start free — no card needed
-                </span>
-              </a>
-            </MagneticButton>
+            <a
+              href="#newsletter"
+              className="hero-cta inline-flex h-12 items-center rounded-md px-6 text-[14px] font-medium transition-all duration-200 active:scale-[0.98]"
+            >
+              Start free — no card needed
+            </a>
 
             <a
               href="#dashboard"
@@ -132,17 +120,28 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right: dashboard preview with parallax + slight scale */}
+        {/* Right: dashboard preview with parallax + tilt */}
         <motion.div
           data-cursor="hot"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          style={{ y: previewY, scale: previewScale }}
+          initial={{ opacity: 0, y: 24, rotateX: 8 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          transition={{ duration: 1.1, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          style={{ y: previewY, scale: previewScale, perspective: "1200px" }}
         >
-          <DashboardPreview />
+          <TiltCard>
+            <DashboardPreview />
+          </TiltCard>
         </motion.div>
       </div>
+      <style>{`
+        .hero-cta {
+          background: var(--color-ink);
+          color: var(--color-paper);
+        }
+        .hero-cta:hover {
+          background: var(--color-green-deep);
+        }
+      `}</style>
     </section>
   );
 }
