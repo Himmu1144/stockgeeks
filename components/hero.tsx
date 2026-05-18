@@ -89,20 +89,19 @@ export function Hero() {
             </a>
 
             <a
-              href="#dashboard"
-              className="group inline-flex h-12 items-center gap-1.5 rounded-md border px-5 text-[13px] transition-colors"
+              href="https://x.com/Stockgeeks_in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-12 items-center gap-2.5 rounded-md border px-5 text-[13px] transition-all duration-200 hover:border-[color:var(--color-ink)] hover:shadow-[0_2px_12px_-3px_rgba(13,13,15,0.15)] active:scale-[0.97]"
               style={{
                 borderColor: "var(--color-paper-3)",
                 color: "var(--color-ink-2)",
               }}
             >
-              See the dashboard
-              <span
-                aria-hidden
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
-              >
-                →
-              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              <span className="text-[13px] font-medium text-ink">13k+ followers</span>
             </a>
           </motion.div>
 

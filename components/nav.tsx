@@ -38,7 +38,7 @@ export function Nav() {
         <div className="flex items-center gap-3">
           <a
             href="#newsletter"
-            className="hidden h-9 items-center rounded-md border px-4 text-[12.5px] font-medium transition-colors duration-200 hover:border-[color:var(--color-ink)] hover:text-[color:var(--color-ink)] sm:inline-flex"
+            className="hidden h-9 items-center rounded-md border px-4 text-[12.5px] font-medium transition-all duration-200 hover:border-[color:var(--color-ink)] hover:text-[color:var(--color-ink)] hover:shadow-[0_2px_8px_-2px_rgba(13,13,15,0.12)] active:scale-[0.96] sm:inline-flex"
             style={{ borderColor: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
           >
             Log in
