@@ -34,8 +34,8 @@ export function ScreenerVisual() {
         className="flex flex-wrap items-center gap-1.5 border-b px-4 py-3"
         style={{ borderColor: "var(--color-paper-3)" }}
       >
-        <FilterChip active>Promoter &gt; 30%</FilterChip>
-        <FilterChip active>ROE &gt; 15%</FilterChip>
+        <FilterChip active shimmer>Promoter &gt; 30%</FilterChip>
+        <FilterChip active shimmer delay={0.3}>ROE &gt; 15%</FilterChip>
         <FilterChip>P/E &lt; 30</FilterChip>
         <FilterChip>Debt / Eq &lt; 0.5</FilterChip>
       </div>
@@ -278,7 +278,7 @@ export function AlertsVisual() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={BAR_VIEWPORT}
             transition={{ duration: 0.5, delay: 0.05 + i * 0.07, ease: EASE }}
-            className="flex items-start gap-3 border-b py-3 last:border-b-0"
+            className={`flex items-start gap-3 border-b py-3 last:border-b-0 ${i === 0 ? "alert-row-flash" : ""}`}
             style={{ borderColor: "var(--color-paper-3)" }}
           >
             <PriorityDot priority={a.priority} />
@@ -324,6 +324,15 @@ export function AlertsVisual() {
           Avg delivery: &lt;30s
         </span>
       </div>
+      <style>{`
+        .alert-row-flash {
+          animation: alert-flash 4s ease-in-out infinite;
+        }
+        @keyframes alert-flash {
+          0%, 85%, 100% { background: transparent; }
+          90% { background: rgba(239,68,68,0.04); }
+        }
+      `}</style>
     </div>
   );
 }
@@ -333,20 +342,45 @@ export function AlertsVisual() {
 function FilterChip({
   children,
   active,
+  shimmer,
+  delay = 0,
 }: {
   children: React.ReactNode;
   active?: boolean;
+  shimmer?: boolean;
+  delay?: number;
 }) {
   return (
     <span
-      className="inline-flex h-6 items-center rounded-full border px-2.5 text-[10.5px] font-medium"
+      className={`inline-flex h-6 items-center rounded-full border px-2.5 text-[10.5px] font-medium ${shimmer ? "filter-chip-shimmer" : ""}`}
       style={{
         background: active ? "var(--color-ink)" : "transparent",
         color: active ? "var(--color-paper)" : "var(--color-ink-2)",
         borderColor: active ? "var(--color-ink)" : "var(--color-paper-3)",
+        animationDelay: shimmer ? `${delay}s` : undefined,
       }}
     >
       {children}
+      {shimmer && (
+        <style>{`
+          .filter-chip-shimmer {
+            position: relative;
+            overflow: hidden;
+          }
+          .filter-chip-shimmer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+            animation: chip-shimmer 3s ease-in-out infinite;
+            animation-delay: inherit;
+          }
+          @keyframes chip-shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+          }
+        `}</style>
+      )}
     </span>
   );
 }
