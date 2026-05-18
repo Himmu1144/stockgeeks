@@ -23,14 +23,110 @@ export function Newsletter() {
   return (
     <section
       id="newsletter"
-      className="relative w-full border-y"
+      className="relative w-full overflow-hidden border-y"
       style={{
         background: "var(--color-paper-2)",
         borderColor: "var(--color-paper-3)",
       }}
     >
+      {/* Animated background screensaver */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <svg className="absolute inset-0 size-full" viewBox="0 0 1200 500" fill="none" preserveAspectRatio="xMidYMid slice" style={{ opacity: 0.4 }}>
+          {/* Floating envelope shapes */}
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0,0;60,-40;0,0" dur="14s" repeatCount="indefinite" />
+            <path d="M80 120 L120 120 L120 150 L100 140 L80 150 Z" stroke="var(--color-green-deep)" strokeWidth="1" />
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0,0;-40,50;0,0" dur="18s" repeatCount="indefinite" />
+            <path d="M1050 80 L1090 80 L1090 110 L1070 100 L1050 110 Z" stroke="var(--color-green-deep)" strokeWidth="1" />
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0,0;50,30;0,0" dur="16s" repeatCount="indefinite" />
+            <path d="M200 380 L240 380 L240 410 L220 400 L200 410 Z" stroke="var(--color-ink)" strokeWidth="0.8" />
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0,0;-30,-45;0,0" dur="20s" repeatCount="indefinite" />
+            <path d="M950 350 L990 350 L990 380 L970 370 L950 380 Z" stroke="var(--color-ink)" strokeWidth="0.8" />
+          </g>
+
+          {/* Signal waves — top-left corner */}
+          <circle cx="100" cy="80" r="30" stroke="var(--color-green-deep)" strokeWidth="0.6">
+            <animate attributeName="r" values="30;120" dur="5s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.6;0" dur="5s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="100" cy="80" r="30" stroke="var(--color-green-deep)" strokeWidth="0.6">
+            <animate attributeName="r" values="30;120" dur="5s" begin="1.6s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.6;0" dur="5s" begin="1.6s" repeatCount="indefinite" />
+          </circle>
+          {/* Signal waves — bottom-right corner */}
+          <circle cx="1100" cy="420" r="30" stroke="var(--color-ink)" strokeWidth="0.5">
+            <animate attributeName="r" values="30;100" dur="6s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.5;0" dur="6s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="1100" cy="420" r="30" stroke="var(--color-ink)" strokeWidth="0.5">
+            <animate attributeName="r" values="30;100" dur="6s" begin="3s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.5;0" dur="6s" begin="3s" repeatCount="indefinite" />
+          </circle>
+
+          {/* Traveling dots — like emails being sent */}
+          <circle cx="0" cy="200" r="2.5" fill="var(--color-green-deep)">
+            <animate attributeName="cx" values="0;600" dur="7s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;1;1;0" dur="7s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="1200" cy="300" r="2.5" fill="var(--color-green-deep)">
+            <animate attributeName="cx" values="1200;600" dur="8s" begin="2s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;1;1;0" dur="8s" begin="2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="0" cy="100" r="2" fill="var(--color-ink)">
+            <animate attributeName="cx" values="0;600" dur="9s" begin="4s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;0.8;0.8;0" dur="9s" begin="4s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="1200" cy="400" r="2" fill="var(--color-ink)">
+            <animate attributeName="cx" values="1200;600" dur="6s" begin="1s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;0.8;0.8;0" dur="6s" begin="1s" repeatCount="indefinite" />
+          </circle>
+
+          {/* @ symbols drifting */}
+          <text x="300" y="100" fontSize="18" fill="var(--color-green-deep)" fontFamily="var(--font-mono)">
+            @
+            <animateTransform attributeName="transform" type="translate" values="0,0;30,40;0,0" dur="12s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.4;0.8;0.4" dur="6s" repeatCount="indefinite" />
+          </text>
+          <text x="850" y="420" fontSize="16" fill="var(--color-ink)" fontFamily="var(--font-mono)">
+            @
+            <animateTransform attributeName="transform" type="translate" values="0,0;-25,-35;0,0" dur="15s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.3;0.7;0.3" dur="7s" repeatCount="indefinite" />
+          </text>
+          <text x="150" y="350" fontSize="14" fill="var(--color-green-deep)" fontFamily="var(--font-mono)">
+            @
+            <animateTransform attributeName="transform" type="translate" values="0,0;40,-20;0,0" dur="11s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.3;0.6;0.3" dur="8s" repeatCount="indefinite" />
+          </text>
+          <text x="1000" y="150" fontSize="20" fill="var(--color-ink)" fontFamily="var(--font-mono)">
+            @
+            <animateTransform attributeName="transform" type="translate" values="0,0;-35,30;0,0" dur="13s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.3;0.7;0.3" dur="9s" repeatCount="indefinite" />
+          </text>
+
+          {/* Dotted connection lines */}
+          <line x1="100" y1="180" x2="500" y2="250" stroke="var(--color-green-deep)" strokeWidth="0.5" strokeDasharray="4 6">
+            <animate attributeName="stroke-dashoffset" values="0;-40" dur="4s" repeatCount="indefinite" />
+          </line>
+          <line x1="700" y1="250" x2="1100" y2="180" stroke="var(--color-green-deep)" strokeWidth="0.5" strokeDasharray="4 6">
+            <animate attributeName="stroke-dashoffset" values="0;-40" dur="4s" begin="1s" repeatCount="indefinite" />
+          </line>
+          <line x1="300" y1="350" x2="600" y2="280" stroke="var(--color-ink)" strokeWidth="0.4" strokeDasharray="3 5">
+            <animate attributeName="stroke-dashoffset" values="0;-30" dur="5s" repeatCount="indefinite" />
+          </line>
+          <line x1="600" y1="280" x2="900" y2="350" stroke="var(--color-ink)" strokeWidth="0.4" strokeDasharray="3 5">
+            <animate attributeName="stroke-dashoffset" values="0;-30" dur="5s" begin="2s" repeatCount="indefinite" />
+          </line>
+        </svg>
+      </div>
+
       <div
-        className="mx-auto px-8 py-20 md:py-24"
+        className="relative z-10 mx-auto px-8 py-20 md:py-24"
         style={{ maxWidth: "var(--container-max)" }}
       >
         <div className="mx-auto max-w-xl text-center">
@@ -75,20 +171,13 @@ export function Newsletter() {
               <button
                 type="submit"
                 disabled={state === "submitting"}
-                className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md px-6 text-[13px] font-medium transition-transform active:scale-[0.98] disabled:opacity-70"
+                className="inline-flex h-12 items-center justify-center rounded-md px-6 text-[13px] font-medium transition-colors duration-200 hover:bg-[color:var(--color-green-deep)] active:scale-[0.98] disabled:opacity-70"
                 style={{
                   background: "var(--color-ink)",
                   color: "var(--color-paper)",
                 }}
               >
-                <span
-                  aria-hidden
-                  className="absolute inset-0 -z-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0"
-                  style={{ background: "var(--color-green-deep)" }}
-                />
-                <span className="relative z-10">
-                  {state === "submitting" ? "Joining…" : "Get the newsletter"}
-                </span>
+                {state === "submitting" ? "Joining…" : "Get the newsletter"}
               </button>
             </form>
           ) : (
