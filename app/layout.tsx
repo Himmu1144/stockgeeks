@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { LenisProvider } from "./lenis-provider";
 
@@ -57,6 +58,7 @@ export default function RootLayout({
     >
       <body>
         <LenisProvider>{children}</LenisProvider>
+        <Analytics />
       </body>
     </html>
   );
