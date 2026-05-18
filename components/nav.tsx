@@ -30,9 +30,8 @@ export function Nav() {
 
         <div className="hidden items-center gap-7 md:flex">
           <NavLink href="#dashboard">Dashboard</NavLink>
-          <NavLink href="#reports">Reports</NavLink>
-          <NavLink href="#courses">Courses</NavLink>
           <NavLink href="#pricing">Pricing</NavLink>
+          <NavLink href="#newsletter">Newsletter</NavLink>
         </div>
 
         <div className="flex items-center gap-3">
