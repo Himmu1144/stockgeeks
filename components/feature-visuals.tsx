@@ -5,224 +5,6 @@ import { motion } from "motion/react";
 const EASE = [0.16, 1, 0.3, 1] as const;
 const BAR_VIEWPORT = { once: true, margin: "0px 0px -8% 0px" };
 
-/* ─── Insider tracking visual ─────────────────────────────────────── */
-
-const INSIDER_ROWS = [
-  { co: "Tata Motors", role: "Promoter", side: "BUY", detail: "Tata Sons · 12.4L sh @ ₹948", val: "+₹117.6 Cr" },
-  { co: "Waaree Energies", role: "Promoter", side: "BUY", detail: "H. Doshi · 3L sh @ ₹2,460", val: "+₹73.8 Cr" },
-  { co: "Piramal Ent.", role: "Director", side: "BUY", detail: "A. Piramal · 80K sh @ ₹1,120", val: "+₹8.96 Cr" },
-  { co: "Zomato Ltd", role: "Founder", side: "SELL", detail: "D. Goyal · 50L sh @ ₹216", val: "−₹108 Cr" },
-];
-
-export function InsiderVisual() {
-  return (
-    <div
-      className="overflow-hidden rounded-2xl border"
-      style={{
-        background: "var(--color-paper)",
-        borderColor: "var(--color-paper-3)",
-        boxShadow: "0 30px 60px -32px rgba(13,13,15,0.18)",
-      }}
-      data-cursor="hot"
-    >
-      <div
-        className="flex items-center gap-2 border-b px-4 py-3"
-        style={{ borderColor: "var(--color-paper-3)" }}
-      >
-        <FilterChip active>All</FilterChip>
-        <FilterChip>Buy</FilterChip>
-        <FilterChip>Sell</FilterChip>
-        <FilterChip>Promoter</FilterChip>
-      </div>
-      <div className="px-4 py-2">
-        {INSIDER_ROWS.map((r, i) => {
-          const isBuy = r.side === "BUY";
-          return (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={BAR_VIEWPORT}
-              transition={{
-                duration: 0.55,
-                delay: 0.05 + i * 0.07,
-                ease: EASE,
-              }}
-              className="flex items-center gap-3 border-b py-2.5 last:border-b-0"
-              style={{ borderColor: "var(--color-paper-3)" }}
-            >
-              <div
-                className="flex size-7 shrink-0 items-center justify-center rounded-full text-[8.5px] font-bold"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  background: isBuy
-                    ? "rgba(13,138,51,0.10)"
-                    : "rgba(196,54,38,0.10)",
-                  color: isBuy ? "var(--color-green-deep)" : "#c43626",
-                  border: `1px solid ${isBuy ? "rgba(13,138,51,0.25)" : "rgba(196,54,38,0.22)"}`,
-                }}
-              >
-                {r.side}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-[12.5px] font-medium text-ink">
-                  <span className="truncate">{r.co}</span>
-                  <span
-                    className="shrink-0 rounded-sm px-1.5 py-[1px] text-[9px]"
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      background: isBuy
-                        ? "rgba(13,138,51,0.08)"
-                        : "rgba(196,54,38,0.08)",
-                      color: isBuy ? "var(--color-green-deep)" : "#c43626",
-                    }}
-                  >
-                    {r.role}
-                  </span>
-                </div>
-                <div
-                  className="mt-0.5 truncate text-[10.5px]"
-                  style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-3)" }}
-                >
-                  {r.detail}
-                </div>
-              </div>
-              <div
-                className="shrink-0 text-right text-[12px] font-medium"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  color: isBuy ? "var(--color-green-deep)" : "#c43626",
-                }}
-              >
-                {r.val}
-              </div>
-            </motion.div>
-          );
-        })}
-      </div>
-      <div
-        className="flex items-center justify-between border-t px-4 py-2.5 text-[10.5px]"
-        style={{
-          borderColor: "var(--color-paper-3)",
-          color: "var(--color-ink-3)",
-          fontFamily: "var(--font-mono)",
-        }}
-      >
-        <span>47 transactions this week</span>
-        <span>₹840 Cr · BSE + NSE</span>
-      </div>
-    </div>
-  );
-}
-
-function FilterChip({
-  children,
-  active,
-}: {
-  children: React.ReactNode;
-  active?: boolean;
-}) {
-  return (
-    <span
-      className="inline-flex h-6 items-center rounded-full border px-2.5 text-[10.5px] font-medium"
-      style={{
-        background: active ? "var(--color-ink)" : "transparent",
-        color: active ? "var(--color-paper)" : "var(--color-ink-2)",
-        borderColor: active ? "var(--color-ink)" : "var(--color-paper-3)",
-      }}
-    >
-      {children}
-    </span>
-  );
-}
-
-/* ─── Special situations visual ────────────────────────────────── */
-
-const SITUATIONS = [
-  { co: "ITC Hotels", type: "Open Offer", color: "var(--color-violet)", detail: "@ ₹180 · Opens 2 May · Closes 16 May", progress: 0.08, ret: "+12.4%" },
-  { co: "TCS", type: "Buyback", color: "var(--color-up)", detail: "@ ₹4,500 · Record 22 May · ₹17,000 Cr", progress: 0.72, ret: "+6.8%" },
-  { co: "Jio Financial", type: "Demerger", color: "var(--color-amber)", detail: "Record 10 May · Listing est. June", progress: 0.55, ret: "Watch" },
-  { co: "Adani Green", type: "Rights Issue", color: "var(--color-blue)", detail: "@ ₹1,200 · Opens 15 May · 18% disc.", progress: 0.04, ret: "+18%" },
-];
-
-export function SpecialSitsVisual() {
-  return (
-    <div
-      className="overflow-hidden rounded-2xl border"
-      style={{
-        background: "var(--color-paper)",
-        borderColor: "var(--color-paper-3)",
-        boxShadow: "0 30px 60px -32px rgba(13,13,15,0.18)",
-      }}
-      data-cursor="hot"
-    >
-      {SITUATIONS.map((it, i) => (
-        <div
-          key={i}
-          className="border-b px-4 py-3.5 last:border-b-0"
-          style={{ borderColor: "var(--color-paper-3)" }}
-        >
-          <div className="flex items-start gap-3">
-            <div
-              className="mt-1 size-2.5 shrink-0 rounded-full"
-              style={{ background: it.color }}
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 text-[13px] font-medium text-ink">
-                <span className="truncate">{it.co}</span>
-                <span
-                  className="shrink-0 rounded-sm px-1.5 py-[1px] text-[9px] uppercase tracking-[0.08em]"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    color: it.color,
-                    background: "rgba(0,0,0,0.04)",
-                  }}
-                >
-                  {it.type}
-                </span>
-              </div>
-              <div
-                className="mt-0.5 text-[10.5px]"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-3)" }}
-              >
-                {it.detail}
-              </div>
-              <div className="mt-2 flex items-center gap-3">
-                <div
-                  className="relative h-1 flex-1 overflow-hidden rounded-full"
-                  style={{ background: "var(--color-paper-2)" }}
-                >
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${Math.round(it.progress * 100)}%` }}
-                    viewport={BAR_VIEWPORT}
-                    transition={{
-                      duration: 1.1,
-                      delay: 0.2 + i * 0.1,
-                      ease: EASE,
-                    }}
-                    className="absolute inset-y-0 left-0 rounded-full"
-                    style={{ background: it.color }}
-                  />
-                </div>
-                <span
-                  className="shrink-0 text-[11px] font-medium"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    color: it.ret === "Watch" ? "var(--color-ink-3)" : "var(--color-green-deep)",
-                  }}
-                >
-                  {it.ret}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /* ─── Screener visual ─────────────────────────────────────────── */
 
 const SCREENER_ROWS = [
@@ -242,13 +24,11 @@ export function ScreenerVisual() {
 
   return (
     <div
-      className="overflow-hidden rounded-2xl border"
+      className="overflow-hidden rounded-xl border"
       style={{
-        background: "var(--color-paper)",
+        background: "var(--color-paper-2)",
         borderColor: "var(--color-paper-3)",
-        boxShadow: "0 30px 60px -32px rgba(13,13,15,0.18)",
       }}
-      data-cursor="hot"
     >
       <div
         className="flex flex-wrap items-center gap-1.5 border-b px-4 py-3"
@@ -275,8 +55,12 @@ export function ScreenerVisual() {
           <span>Quality</span>
         </div>
         {SCREENER_ROWS.map((r, i) => (
-          <div
+          <motion.div
             key={i}
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={BAR_VIEWPORT}
+            transition={{ duration: 0.5, delay: 0.05 + i * 0.06, ease: EASE }}
             className="grid grid-cols-[1.4fr_0.6fr_0.6fr_0.7fr_0.8fr] items-center gap-2 border-b py-2.5 last:border-b-0"
             style={{ borderColor: "var(--color-paper-3)" }}
           >
@@ -304,7 +88,7 @@ export function ScreenerVisual() {
             <div className="flex items-center gap-2">
               <div
                 className="h-1.5 flex-1 overflow-hidden rounded-full"
-                style={{ background: "var(--color-paper-2)" }}
+                style={{ background: "var(--color-paper-3)" }}
               >
                 <motion.div
                   initial={{ width: 0 }}
@@ -326,9 +110,272 @@ export function ScreenerVisual() {
                 {r.score}
               </span>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
+  );
+}
+
+/* ─── Reports visual ──────────────────────────────────────────── */
+
+const REPORTS = [
+  { title: "EV Supply Chain — Deep Dive", date: "12 May", tag: "Sector", pages: 24, read: "8 min" },
+  { title: "Waaree Energies — Turnaround Thesis", date: "5 May", tag: "Stock", pages: 18, read: "6 min" },
+  { title: "Demerger Playbook 2025", date: "28 Apr", tag: "Strategy", pages: 32, read: "12 min" },
+  { title: "Micro-cap Screener Framework", date: "21 Apr", tag: "Framework", pages: 14, read: "5 min" },
+];
+
+export function ReportsVisual() {
+  return (
+    <div
+      className="overflow-hidden rounded-xl border"
+      style={{
+        background: "var(--color-paper-2)",
+        borderColor: "var(--color-paper-3)",
+      }}
+    >
+      <div
+        className="flex items-center justify-between border-b px-4 py-2.5"
+        style={{ borderColor: "var(--color-paper-3)" }}
+      >
+        <div className="flex items-center gap-2">
+          <span
+            className="size-1.5 rounded-full"
+            style={{ background: "var(--color-green-deep)" }}
+          />
+          <span
+            className="text-[10px] font-medium uppercase tracking-[0.08em]"
+            style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-3)" }}
+          >
+            Latest Reports
+          </span>
+        </div>
+        <span
+          className="text-[10px]"
+          style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-3)" }}
+        >
+          Delivered Sundays
+        </span>
+      </div>
+      <div className="px-4 py-1">
+        {REPORTS.map((r, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={BAR_VIEWPORT}
+            transition={{ duration: 0.5, delay: 0.08 + i * 0.08, ease: EASE }}
+            className="flex items-center gap-3 border-b py-3 last:border-b-0"
+            style={{ borderColor: "var(--color-paper-3)" }}
+          >
+            {/* Thumbnail placeholder */}
+            <div
+              className="flex size-10 shrink-0 items-center justify-center rounded-lg"
+              style={{ background: "var(--color-paper-3)" }}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="1" width="12" height="14" rx="1.5" stroke="var(--color-ink-3)" strokeWidth="1.2" />
+                <line x1="5" y1="5" x2="11" y2="5" stroke="var(--color-ink-3)" strokeWidth="1" strokeLinecap="round" />
+                <line x1="5" y1="7.5" x2="9" y2="7.5" stroke="var(--color-ink-3)" strokeWidth="1" strokeLinecap="round" />
+                <line x1="5" y1="10" x2="10" y2="10" stroke="var(--color-ink-3)" strokeWidth="1" strokeLinecap="round" />
+              </svg>
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="truncate text-[12.5px] font-medium text-ink">
+                  {r.title}
+                </span>
+                <span
+                  className="shrink-0 rounded-sm px-1.5 py-[1px] text-[8.5px] uppercase tracking-[0.06em]"
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    background: "rgba(13,138,51,0.08)",
+                    color: "var(--color-green-deep)",
+                  }}
+                >
+                  {r.tag}
+                </span>
+              </div>
+              <div
+                className="mt-0.5 flex items-center gap-3 text-[10px]"
+                style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-3)" }}
+              >
+                <span>{r.date}</span>
+                <span>{r.pages} pages</span>
+                <span>{r.read} read</span>
+              </div>
+            </div>
+            <div
+              className="shrink-0 text-[10px] font-medium"
+              style={{ color: "var(--color-green-deep)" }}
+            >
+              Read →
+            </div>
+          </motion.div>
+        ))}
+      </div>
+      <div
+        className="flex items-center justify-between border-t px-4 py-2.5"
+        style={{ borderColor: "var(--color-paper-3)", color: "var(--color-ink-3)" }}
+      >
+        <span className="text-[10px]" style={{ fontFamily: "var(--font-mono)" }}>
+          52 reports · 2025
+        </span>
+        <span className="text-[10px]" style={{ fontFamily: "var(--font-mono)" }}>
+          Avg. 22 pages · 7 min read
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Alerts visual ───────────────────────────────────────────── */
+
+const ALERTS = [
+  { time: "2m ago", type: "Insider Cluster", msg: "3 promoters bought TATAMOTORS in last 48h — ₹312 Cr total", priority: "high" },
+  { time: "18m ago", type: "Block Deal Spike", msg: "HDFCBANK — ₹840 Cr institutional print detected", priority: "high" },
+  { time: "1h ago", type: "Corporate Action", msg: "ITC Hotels — Open offer @ ₹180 opens tomorrow", priority: "medium" },
+  { time: "3h ago", type: "Watchlist", msg: "ZOMATO crossed ₹220 — your target alert triggered", priority: "low" },
+  { time: "5h ago", type: "Insider", msg: "Founder sell: D. Goyal — 50L shares @ ₹216", priority: "medium" },
+];
+
+export function AlertsVisual() {
+  return (
+    <div
+      className="overflow-hidden rounded-xl border"
+      style={{
+        background: "var(--color-paper-2)",
+        borderColor: "var(--color-paper-3)",
+      }}
+    >
+      <div
+        className="flex items-center justify-between border-b px-4 py-2.5"
+        style={{ borderColor: "var(--color-paper-3)" }}
+      >
+        <div className="flex items-center gap-2">
+          <span
+            className="size-1.5 animate-pulse rounded-full"
+            style={{ background: "#ef4444" }}
+          />
+          <span
+            className="text-[10px] font-medium uppercase tracking-[0.08em]"
+            style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-3)" }}
+          >
+            Live Alerts
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <ChannelBadge>Telegram</ChannelBadge>
+          <ChannelBadge>Email</ChannelBadge>
+        </div>
+      </div>
+      <div className="px-4 py-1">
+        {ALERTS.map((a, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={BAR_VIEWPORT}
+            transition={{ duration: 0.5, delay: 0.05 + i * 0.07, ease: EASE }}
+            className="flex items-start gap-3 border-b py-3 last:border-b-0"
+            style={{ borderColor: "var(--color-paper-3)" }}
+          >
+            <PriorityDot priority={a.priority} />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span
+                  className="shrink-0 rounded-sm px-1.5 py-[1px] text-[8.5px] uppercase tracking-[0.06em]"
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    background: a.priority === "high"
+                      ? "rgba(239,68,68,0.08)"
+                      : "rgba(13,138,51,0.08)",
+                    color: a.priority === "high" ? "#dc2626" : "var(--color-green-deep)",
+                  }}
+                >
+                  {a.type}
+                </span>
+                <span
+                  className="text-[9.5px]"
+                  style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-4)" }}
+                >
+                  {a.time}
+                </span>
+              </div>
+              <p
+                className="mt-1 text-[12px] leading-[1.5] text-ink"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                {a.msg}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+      <div
+        className="flex items-center justify-between border-t px-4 py-2.5"
+        style={{ borderColor: "var(--color-paper-3)", color: "var(--color-ink-3)" }}
+      >
+        <span className="text-[10px]" style={{ fontFamily: "var(--font-mono)" }}>
+          12,400+ investors alerted daily
+        </span>
+        <span className="text-[10px]" style={{ fontFamily: "var(--font-mono)" }}>
+          Avg delivery: &lt;30s
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Shared small components ─────────────────────────────────── */
+
+function FilterChip({
+  children,
+  active,
+}: {
+  children: React.ReactNode;
+  active?: boolean;
+}) {
+  return (
+    <span
+      className="inline-flex h-6 items-center rounded-full border px-2.5 text-[10.5px] font-medium"
+      style={{
+        background: active ? "var(--color-ink)" : "transparent",
+        color: active ? "var(--color-paper)" : "var(--color-ink-2)",
+        borderColor: active ? "var(--color-ink)" : "var(--color-paper-3)",
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+function ChannelBadge({ children }: { children: React.ReactNode }) {
+  return (
+    <span
+      className="inline-flex h-5 items-center rounded-full border px-2 text-[9px] font-medium uppercase tracking-[0.06em]"
+      style={{
+        borderColor: "var(--color-paper-3)",
+        color: "var(--color-ink-3)",
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+function PriorityDot({ priority }: { priority: string }) {
+  const color =
+    priority === "high"
+      ? "#ef4444"
+      : priority === "medium"
+        ? "var(--color-amber)"
+        : "var(--color-ink-4)";
+  return (
+    <span
+      className="mt-1.5 size-2 shrink-0 rounded-full"
+      style={{ background: color }}
+    />
   );
 }

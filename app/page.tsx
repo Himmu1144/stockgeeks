@@ -6,7 +6,6 @@ import { TickerBar } from "@/components/ticker-bar";
 import { Hero } from "@/components/hero";
 import { BullWalk } from "@/components/bull-walk";
 import { PinnedPreview } from "@/components/pinned-preview";
-import { StatsStrip } from "@/components/stats-strip";
 import { FeatureRows } from "@/components/feature-rows";
 import { SocialProof } from "@/components/social-proof";
 import { Pricing } from "@/components/pricing";
@@ -26,7 +25,6 @@ export default function Home() {
         <Hero />
         <BullWalk />
         <PinnedPreview />
-        <StatsStrip />
         <FeatureRows />
         <SocialProof />
         <Pricing />
