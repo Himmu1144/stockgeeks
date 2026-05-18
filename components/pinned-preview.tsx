@@ -70,6 +70,8 @@ export function PinnedPreview() {
       aria-label="Dashboard preview"
     >
       <div className="sticky top-0 flex h-screen items-center">
+        {/* Background phase SVG */}
+        <PhaseIcon phase={phase} />
         <div
           className="mx-auto grid w-full grid-cols-1 items-center gap-10 px-8 md:grid-cols-[1.1fr_1fr] md:gap-14"
           style={{ maxWidth: "var(--container-max)" }}
@@ -238,88 +240,72 @@ function PhasePanel({
 function InsiderPhase() {
   return (
     <div>
-      <PhaseLabel>Insider buying — today</PhaseLabel>
+      <div className="flex items-center justify-between pb-2.5 mb-1" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <span className="text-[9px] tracking-[0.2em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.5)" }}>
+          INSIDER BUYING · TODAY
+        </span>
+        <span className="text-[9px] tracking-[0.1em]" style={{ fontFamily: "var(--font-mono)", color: "rgb(26,255,92)" }}>
+          NET +₹83.4 Cr
+        </span>
+      </div>
       <div className="flex flex-col">
         {INSIDER_FEED.map((r, i) => {
           const isBuy = r.type === "BUY";
+          const idx = String(INSIDER_FEED.length - i).padStart(2, "0");
           return (
             <div
               key={i}
-              className="flex items-center gap-2 py-2"
+              className="grid items-center gap-2.5 py-2.5"
               style={{
-                borderBottom:
-                  i === INSIDER_FEED.length - 1
-                    ? "none"
-                    : "1px solid rgba(255,255,255,0.04)",
+                gridTemplateColumns: "18px 1fr auto auto",
+                borderBottom: i === INSIDER_FEED.length - 1 ? "none" : "1px solid rgba(255,255,255,0.06)",
               }}
             >
-              <div
-                className="flex size-7 shrink-0 items-center justify-center rounded-full border text-[8px] font-bold"
+              <span className="text-[8px]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.25)" }}>
+                {idx}
+              </span>
+              <div style={{ minWidth: 0 }}>
+                <div className="text-[12.5px] font-medium" style={{ color: "rgba(255,255,255,0.92)" }}>
+                  {r.company}
+                </div>
+                <div className="text-[8.5px] tracking-[0.12em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.3)" }}>
+                  {r.ticker} · {r.role} · {r.time}
+                </div>
+              </div>
+              <span
+                className="rounded-[3px] px-1.5 py-[2px] text-[8.5px] font-semibold tracking-[0.14em]"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  background: isBuy
-                    ? "rgba(34,232,92,0.10)"
-                    : "rgba(248,113,113,0.10)",
-                  borderColor: isBuy
-                    ? "rgba(34,232,92,0.22)"
-                    : "rgba(248,113,113,0.22)",
-                  color: isBuy ? "var(--color-up)" : "var(--color-down)",
+                  background: isBuy ? "rgba(26,255,92,0.14)" : "rgba(255,77,106,0.12)",
+                  color: isBuy ? "rgb(26,255,92)" : "rgb(255,77,106)",
                 }}
               >
                 {r.type}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div
-                  className="flex items-center gap-2 text-[12px] font-medium"
-                  style={{ color: "rgba(208,203,192,0.95)" }}
-                >
-                  <span className="truncate">{r.company}</span>
-                  <span
-                    className="shrink-0 rounded-sm px-1.5 py-[1px] text-[8.5px]"
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      background: isBuy
-                        ? "rgba(34,232,92,0.10)"
-                        : "rgba(248,113,113,0.10)",
-                      color: isBuy
-                        ? "var(--color-up)"
-                        : "var(--color-down)",
-                    }}
-                  >
-                    {r.role}
-                  </span>
-                </div>
-                <div
-                  className="mt-0.5 truncate text-[10px]"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    color: "rgba(255,255,255,0.36)",
-                  }}
-                >
-                  {r.detail}
-                </div>
-              </div>
-              <div
-                className="shrink-0 text-right text-[12px] font-medium"
+              </span>
+              <span
+                className="text-right text-[12px] tabular-nums"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  color: isBuy ? "var(--color-up)" : "var(--color-down)",
+                  color: isBuy ? "rgb(26,255,92)" : "rgb(255,77,106)",
+                  minWidth: 80,
                 }}
               >
                 {r.value}
-              </div>
+              </span>
             </div>
           );
         })}
       </div>
       <div
-        className="mt-3 text-[10.5px]"
-        style={{
-          fontFamily: "var(--font-mono)",
-          color: "rgba(255,255,255,0.42)",
-        }}
+        className="mt-3 flex items-center justify-between rounded-lg px-3 py-2"
+        style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
       >
-        47 transactions this week · ₹840 Cr tracked
+        <span className="text-[9.5px]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.4)" }}>
+          47 transactions this week
+        </span>
+        <span className="text-[9.5px]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.4)" }}>
+          ₹840 Cr tracked
+        </span>
       </div>
     </div>
   );
@@ -329,69 +315,80 @@ function InsiderPhase() {
 
 function BlockDealsPhase() {
   const deals = [
-    { co: "Reliance Ind.", side: "BUY", detail: "Inst. Buy · 22.4L sh @ ₹2,940", val: "₹659 Cr" },
-    { co: "HDFC Bank", side: "BUY", detail: "Accum. · 35.0L sh @ ₹1,468", val: "₹514 Cr" },
-    { co: "Adani Ports", side: "SELL", detail: "Offload · 18.2L sh @ ₹1,265", val: "₹230 Cr" },
-    { co: "ICICI Bank", side: "BUY", detail: "Inst. Buy · 12.4L sh @ ₹1,098", val: "₹136 Cr" },
+    { co: "Reliance Ind.", ticker: "RELIANCE", side: "BUY", detail: "Inst. Buy · 22.4L sh @ ₹2,940", val: "₹659 Cr", time: "10:42" },
+    { co: "HDFC Bank", ticker: "HDFCBANK", side: "BUY", detail: "Accum. · 35.0L sh @ ₹1,468", val: "₹514 Cr", time: "11:15" },
+    { co: "Adani Ports", ticker: "ADANIPORTS", side: "SELL", detail: "Offload · 18.2L sh @ ₹1,265", val: "₹230 Cr", time: "13:20" },
+    { co: "ICICI Bank", ticker: "ICICIBANK", side: "BUY", detail: "Inst. Buy · 12.4L sh @ ₹1,098", val: "₹136 Cr", time: "14:05" },
   ];
   return (
     <div>
-      <PhaseLabel>Block deals — today · 12 prints · ₹4,200 Cr</PhaseLabel>
+      <div className="flex items-center justify-between pb-2.5 mb-1" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <span className="text-[9px] tracking-[0.2em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.5)" }}>
+          BLOCK DEALS · TODAY
+        </span>
+        <span className="flex items-center gap-3">
+          <span className="text-[9px] tracking-[0.1em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.4)" }}>
+            12 PRINTS
+          </span>
+          <span className="text-[9px] tracking-[0.1em]" style={{ fontFamily: "var(--font-mono)", color: "rgb(26,255,92)" }}>
+            ₹4,200 Cr
+          </span>
+        </span>
+      </div>
       <div className="flex flex-col">
         {deals.map((d, i) => {
           const isBuy = d.side === "BUY";
           return (
             <div
               key={i}
-              className="flex items-center gap-2 py-2"
+              className="grid items-center gap-2.5 py-2.5"
               style={{
-                borderBottom:
-                  i === deals.length - 1
-                    ? "none"
-                    : "1px solid rgba(255,255,255,0.04)",
+                gridTemplateColumns: "auto 1fr auto auto",
+                borderBottom: i === deals.length - 1 ? "none" : "1px solid rgba(255,255,255,0.06)",
               }}
             >
               <span
-                className="shrink-0 rounded-sm px-1.5 py-[2px] text-[9px] font-medium"
+                className="rounded-[3px] px-1.5 py-[2px] text-[8.5px] font-semibold tracking-[0.14em]"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  background: isBuy
-                    ? "rgba(34,232,92,0.10)"
-                    : "rgba(248,113,113,0.10)",
-                  color: isBuy ? "var(--color-up)" : "var(--color-down)",
+                  background: isBuy ? "rgba(26,255,92,0.14)" : "rgba(255,77,106,0.12)",
+                  color: isBuy ? "rgb(26,255,92)" : "rgb(255,77,106)",
                 }}
               >
                 {d.side}
               </span>
-              <div className="min-w-0 flex-1">
-                <div
-                  className="text-[12px] font-medium"
-                  style={{ color: "rgba(208,203,192,0.95)" }}
-                >
+              <div style={{ minWidth: 0 }}>
+                <div className="text-[12.5px] font-medium" style={{ color: "rgba(255,255,255,0.92)" }}>
                   {d.co}
                 </div>
-                <div
-                  className="mt-0.5 truncate text-[10px]"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    color: "rgba(255,255,255,0.36)",
-                  }}
-                >
-                  {d.detail}
+                <div className="text-[8.5px] tracking-[0.12em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.3)" }}>
+                  {d.ticker} · {d.detail}
                 </div>
               </div>
-              <div
-                className="shrink-0 text-right text-[12px] font-medium"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  color: "rgba(208,203,192,0.95)",
-                }}
+              <span className="text-[8px] tracking-[0.1em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.25)" }}>
+                {d.time}
+              </span>
+              <span
+                className="text-right text-[12px] font-medium tabular-nums"
+                style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.88)", minWidth: 72 }}
               >
                 {d.val}
-              </div>
+              </span>
             </div>
           );
         })}
+      </div>
+      <div
+        className="mt-3 flex items-center gap-2"
+      >
+        <div className="flex-1 rounded-lg px-3 py-2" style={{ background: "rgba(26,255,92,0.05)", border: "1px solid rgba(26,255,92,0.15)" }}>
+          <span className="text-[9.5px]" style={{ fontFamily: "var(--font-mono)", color: "rgb(26,255,92)" }}>8 BUY</span>
+          <span className="text-[9.5px] ml-2" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.4)" }}>₹3,180 Cr</span>
+        </div>
+        <div className="flex-1 rounded-lg px-3 py-2" style={{ background: "rgba(255,77,106,0.04)", border: "1px solid rgba(255,77,106,0.12)" }}>
+          <span className="text-[9.5px]" style={{ fontFamily: "var(--font-mono)", color: "rgb(255,77,106)" }}>4 SELL</span>
+          <span className="text-[9.5px] ml-2" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.4)" }}>₹1,020 Cr</span>
+        </div>
       </div>
     </div>
   );
@@ -401,76 +398,67 @@ function BlockDealsPhase() {
 
 function SpecialSitsPhase() {
   const items = [
-    { co: "ITC Hotels", type: "Open Offer", color: "var(--color-violet)", detail: "@ ₹180 · Opens 2 May · Closes 16 May", progress: 0.1, ret: "+12.4%" },
-    { co: "TCS", type: "Buyback", color: "var(--color-up)", detail: "@ ₹4,500 · Record 22 May", progress: 0.72, ret: "+6.8%" },
-    { co: "Jio Financial", type: "Demerger", color: "var(--color-amber)", detail: "Record 10 May · List June", progress: 0.55, ret: "Watch" },
-    { co: "Adani Green", type: "Rights Issue", color: "var(--color-blue)", detail: "@ ₹1,200 · 18% disc.", progress: 0.05, ret: "+18%" },
+    { co: "ITC Hotels", type: "Open Offer", color: "var(--color-violet)", detail: "@ ₹180 · Opens 2 May · Closes 16 May", progress: 0.1, ret: "+12.4%", status: "UPCOMING" },
+    { co: "TCS", type: "Buyback", color: "var(--color-up)", detail: "@ ₹4,500 · Record 22 May · ₹17,000 Cr", progress: 0.72, ret: "+6.8%", status: "OPEN" },
+    { co: "Jio Financial", type: "Demerger", color: "var(--color-amber)", detail: "Record 10 May · Listing est. June", progress: 0.55, ret: "Watch", status: "PENDING" },
+    { co: "Adani Green", type: "Rights Issue", color: "var(--color-blue)", detail: "@ ₹1,200 · Opens 15 May · 18% disc.", progress: 0.05, ret: "+18%", status: "UPCOMING" },
   ];
   return (
     <div>
-      <PhaseLabel>Special situations — 4 active</PhaseLabel>
-      <div className="flex flex-col gap-1">
+      <div className="flex items-center justify-between pb-2.5 mb-1" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <span className="text-[9px] tracking-[0.2em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.5)" }}>
+          SPECIAL SITUATIONS · ACTIVE
+        </span>
+        <span className="text-[9px] tracking-[0.1em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.4)" }}>
+          4 OPPORTUNITIES
+        </span>
+      </div>
+      <div className="flex flex-col">
         {items.map((it, i) => (
           <div
             key={i}
-            className="py-2"
-            style={{
-              borderBottom:
-                i === items.length - 1
-                  ? "none"
-                  : "1px solid rgba(255,255,255,0.04)",
-            }}
+            className="py-2.5"
+            style={{ borderBottom: i === items.length - 1 ? "none" : "1px solid rgba(255,255,255,0.06)" }}
           >
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <span
-                className="size-2 shrink-0 rounded-full"
-                style={{ background: it.color }}
+                className="size-2.5 shrink-0 rounded-full"
+                style={{ background: it.color, boxShadow: `0 0 6px ${it.color}` }}
               />
-              <span
-                className="flex-1 truncate text-[12px] font-medium"
-                style={{ color: "rgba(208,203,192,0.95)" }}
-              >
+              <span className="flex-1 truncate text-[12.5px] font-medium" style={{ color: "rgba(255,255,255,0.92)" }}>
                 {it.co}
               </span>
               <span
-                className="text-[9px] uppercase tracking-[0.08em]"
-                style={{ fontFamily: "var(--font-mono)", color: it.color }}
+                className="rounded-[3px] px-1.5 py-[2px] text-[8px] font-semibold tracking-[0.12em]"
+                style={{ fontFamily: "var(--font-mono)", color: it.color, background: "rgba(255,255,255,0.04)" }}
               >
-                {it.type}
+                {it.type.toUpperCase()}
               </span>
               <span
-                className="ml-2 shrink-0 text-[11px] font-medium"
+                className="rounded-[3px] px-1.5 py-[2px] text-[8px] tracking-[0.1em]"
+                style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.35)", border: "1px solid rgba(255,255,255,0.08)" }}
+              >
+                {it.status}
+              </span>
+            </div>
+            <div className="mt-1.5 flex items-center gap-3 pl-5">
+              <div className="flex-1">
+                <div className="text-[9px] tracking-[0.1em]" style={{ fontFamily: "var(--font-mono)", color: "rgba(255,255,255,0.35)" }}>
+                  {it.detail}
+                </div>
+                <div className="mt-1.5 h-[3px] overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,0.06)" }}>
+                  <div className="h-full rounded-full" style={{ width: `${Math.round(it.progress * 100)}%`, background: it.color }} />
+                </div>
+              </div>
+              <span
+                className="shrink-0 text-[12px] font-medium tabular-nums"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  color:
-                    it.ret === "Watch"
-                      ? "rgba(255,255,255,0.55)"
-                      : "var(--color-up)",
+                  color: it.ret === "Watch" ? "rgba(255,255,255,0.5)" : "rgb(26,255,92)",
                 }}
               >
                 {it.ret}
               </span>
-            </div>
-            <div
-              className="mt-1 text-[9.5px]"
-              style={{
-                fontFamily: "var(--font-mono)",
-                color: "rgba(255,255,255,0.36)",
-              }}
-            >
-              {it.detail}
-            </div>
-            <div
-              className="mt-1.5 h-[3px] overflow-hidden rounded-full"
-              style={{ background: "rgba(255,255,255,0.06)" }}
-            >
-              <div
-                className="h-full rounded-full"
-                style={{
-                  width: `${Math.round(it.progress * 100)}%`,
-                  background: it.color,
-                }}
-              />
             </div>
           </div>
         ))}
@@ -489,6 +477,82 @@ function PhaseLabel({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+    </div>
+  );
+}
+
+function PhaseIcon({ phase }: { phase: number }) {
+  return (
+    <div className="pointer-events-none absolute inset-0 flex items-start justify-start overflow-hidden" style={{ paddingTop: "8vh", paddingLeft: "5vw" }}>
+      {/* Phase 0: Candlestick bars rising */}
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute h-[50vh] w-[50vh] transition-opacity duration-700"
+        style={{ opacity: phase === 0 ? 0.07 : 0 }}
+        fill="none"
+        stroke="var(--color-green-deep)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      >
+        <line x1="40" y1="140" x2="40" y2="60" />
+        <rect x="34" y="80" width="12" height="40" rx="1" />
+        <line x1="75" y1="150" x2="75" y2="50" />
+        <rect x="69" y="70" width="12" height="50" rx="1" />
+        <line x1="110" y1="130" x2="110" y2="40" />
+        <rect x="104" y="55" width="12" height="45" rx="1" />
+        <line x1="145" y1="120" x2="145" y2="30" />
+        <rect x="139" y="42" width="12" height="48" rx="1" />
+        <line x1="40" y1="160" x2="165" y2="160" strokeWidth="0.6" strokeDasharray="3 3" />
+        <polyline points="34,145 69,125 104,100 139,78" strokeWidth="0.8" strokeDasharray="4 2" />
+      </svg>
+
+      {/* Phase 1: Stacked block prints */}
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute h-[50vh] w-[50vh] transition-opacity duration-700"
+        style={{ opacity: phase === 1 ? 0.07 : 0 }}
+        fill="none"
+        stroke="var(--color-green-deep)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      >
+        <rect x="30" y="40" width="100" height="18" rx="2" />
+        <rect x="30" y="66" width="75" height="18" rx="2" />
+        <rect x="30" y="92" width="120" height="18" rx="2" />
+        <rect x="30" y="118" width="55" height="18" rx="2" />
+        <rect x="30" y="144" width="90" height="18" rx="2" />
+        <line x1="150" y1="35" x2="150" y2="170" strokeWidth="0.6" strokeDasharray="3 3" />
+        <circle cx="150" cy="49" r="3" />
+        <circle cx="150" cy="101" r="3" />
+        <circle cx="150" cy="153" r="3" />
+        <path d="M160 45 L172 49 L160 53" strokeWidth="0.8" />
+        <path d="M160 97 L172 101 L160 105" strokeWidth="0.8" />
+      </svg>
+
+      {/* Phase 2: Timeline with nodes */}
+      <svg
+        viewBox="0 0 200 200"
+        className="absolute h-[50vh] w-[50vh] transition-opacity duration-700"
+        style={{ opacity: phase === 2 ? 0.07 : 0 }}
+        fill="none"
+        stroke="var(--color-green-deep)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      >
+        <line x1="50" y1="30" x2="50" y2="170" />
+        <circle cx="50" cy="50" r="5" />
+        <circle cx="50" cy="95" r="5" />
+        <circle cx="50" cy="140" r="5" />
+        <line x1="58" y1="50" x2="90" y2="50" />
+        <line x1="58" y1="95" x2="90" y2="95" />
+        <line x1="58" y1="140" x2="90" y2="140" />
+        <rect x="92" y="40" width="60" height="20" rx="3" />
+        <rect x="92" y="85" width="48" height="20" rx="3" />
+        <rect x="92" y="130" width="70" height="20" rx="3" />
+        <path d="M155 50 L168 50 L168 95 L155 95" strokeWidth="0.7" strokeDasharray="3 2" />
+        <line x1="168" y1="72" x2="180" y2="72" strokeWidth="0.7" />
+        <polygon points="178,69 183,72 178,75" strokeWidth="0.6" />
+      </svg>
     </div>
   );
 }
