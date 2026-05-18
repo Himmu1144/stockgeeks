@@ -268,20 +268,21 @@ function PlanCard({ plan, index }: { plan: (typeof PLANS)[number]; index: number
 
       <a
         href="#newsletter"
-        className="pricing-cta group relative z-10 mt-7 inline-flex h-11 items-center justify-center overflow-hidden rounded-md text-[13px] font-medium active:scale-[0.98]"
+        className="relative z-10 mt-7 inline-flex h-11 items-center justify-center rounded-md text-[13px] font-medium transition-colors duration-200 active:scale-[0.98]"
         style={{
           background: featured ? "var(--color-paper)" : "var(--color-ink)",
           color: featured ? "var(--color-ink)" : "var(--color-paper)",
         }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.background = "var(--color-green-deep)";
+          e.currentTarget.style.color = "var(--color-paper)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.background = featured ? "var(--color-paper)" : "var(--color-ink)";
+          e.currentTarget.style.color = featured ? "var(--color-ink)" : "var(--color-paper)";
+        }}
       >
-        <span
-          aria-hidden
-          className="absolute inset-0 -z-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0"
-          style={{ background: "var(--color-green-deep)" }}
-        />
-        <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-          {plan.cta}
-        </span>
+        {plan.cta}
       </a>
 
       </motion.div>

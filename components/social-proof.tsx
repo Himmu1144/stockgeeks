@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 
 const TESTIMONIALS = [
   { quote: "Spotted a promoter buying cluster in the EV supply chain 3 weeks before the sector re-rated.", name: "Rahul S.", role: "Smallcap investor", city: "Bengaluru" },
@@ -13,7 +13,6 @@ const TESTIMONIALS = [
   { quote: "Sunday reports are the best 7 minutes of my week. Actionable, concise, no filler.", name: "Meera J.", role: "Startup founder", city: "Bangalore" },
 ];
 
-// Tight scattered positions — cards overlap each other like a packed billboard
 const REAL_POSITIONS = [
   { top: "2%", left: "4%", rotate: -4, z: 10 },
   { top: "8%", left: "28%", rotate: 3, z: 12 },
@@ -26,31 +25,26 @@ const REAL_POSITIONS = [
 ];
 
 const NPC_CARDS = [
-  // Top edge
   { top: "-5%", left: "-2%", rotate: 5, z: 2 },
   { top: "-3%", left: "20%", rotate: -6, z: 1 },
   { top: "-4%", left: "42%", rotate: 7, z: 2 },
   { top: "-2%", left: "64%", rotate: -4, z: 1 },
   { top: "-5%", left: "84%", rotate: 6, z: 2 },
-  // Upper middle
   { top: "15%", left: "5%", rotate: -8, z: 2 },
   { top: "12%", left: "30%", rotate: 5, z: 1 },
   { top: "18%", left: "54%", rotate: -6, z: 2 },
   { top: "14%", left: "76%", rotate: 7, z: 1 },
   { top: "10%", left: "92%", rotate: -5, z: 2 },
-  // Middle
   { top: "32%", left: "-4%", rotate: 6, z: 1 },
   { top: "35%", left: "18%", rotate: -7, z: 2 },
   { top: "30%", left: "40%", rotate: 4, z: 1 },
   { top: "33%", left: "62%", rotate: -8, z: 2 },
   { top: "36%", left: "85%", rotate: 5, z: 1 },
-  // Lower middle
   { top: "50%", left: "8%", rotate: -5, z: 2 },
   { top: "48%", left: "32%", rotate: 8, z: 1 },
   { top: "52%", left: "55%", rotate: -6, z: 2 },
   { top: "50%", left: "78%", rotate: 4, z: 1 },
   { top: "46%", left: "94%", rotate: -7, z: 2 },
-  // Bottom edge
   { top: "66%", left: "-2%", rotate: 7, z: 1 },
   { top: "68%", left: "22%", rotate: -5, z: 2 },
   { top: "64%", left: "46%", rotate: 6, z: 1 },
@@ -58,8 +52,86 @@ const NPC_CARDS = [
   { top: "66%", left: "88%", rotate: 5, z: 1 },
 ];
 
+const REPEL_RADIUS = 200;
+const REPEL_STRENGTH = 70;
+
 export function SocialProof() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const npcRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const mouseRef = useRef({ x: -9999, y: -9999 });
+  const offsetsRef = useRef<{ x: number; y: number }[]>(NPC_CARDS.map(() => ({ x: 0, y: 0 })));
+  const rafRef = useRef<number>(0);
+
+  const timeRef = useRef(0);
+
+  const animate = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    timeRef.current += 0.01;
+    const t = timeRef.current;
+
+    const rect = container.getBoundingClientRect();
+    const mx = mouseRef.current.x - rect.left;
+    const my = mouseRef.current.y - rect.top;
+
+    for (let i = 0; i < NPC_CARDS.length; i++) {
+      const el = npcRefs.current[i];
+      if (!el) continue;
+
+      const elRect = el.getBoundingClientRect();
+      const cx = elRect.left + elRect.width / 2 - rect.left;
+      const cy = elRect.top + elRect.height / 2 - rect.top;
+
+      const dx = cx - mx;
+      const dy = cy - my;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      // Ambient floating drift (unique per card, slower + wider)
+      const phase = i * 2.1;
+      const floatX = Math.sin(t * 0.6 + phase) * 25 + Math.cos(t * 0.3 + phase * 1.4) * 10;
+      const floatY = Math.cos(t * 0.5 + phase * 0.8) * 18 + Math.sin(t * 0.25 + phase * 1.7) * 8;
+
+      // Repulsion from cursor
+      let repelX = 0;
+      let repelY = 0;
+
+      if (dist < REPEL_RADIUS && dist > 0) {
+        const force = (1 - dist / REPEL_RADIUS) * REPEL_STRENGTH;
+        repelX = (dx / dist) * force;
+        repelY = (dy / dist) * force;
+      }
+
+      const targetX = floatX + repelX;
+      const targetY = floatY + repelY;
+
+      // Lerp towards target
+      offsetsRef.current[i].x += (targetX - offsetsRef.current[i].x) * 0.12;
+      offsetsRef.current[i].y += (targetY - offsetsRef.current[i].y) * 0.12;
+
+      const ox = offsetsRef.current[i].x;
+      const oy = offsetsRef.current[i].y;
+      const rot = NPC_CARDS[i].rotate + Math.sin(t * 0.2 + phase) * 2;
+
+      el.style.transform = `translate(${ox}px, ${oy}px) rotate(${rot}deg)`;
+    }
+
+    rafRef.current = requestAnimationFrame(animate);
+  }, []);
+
+  useEffect(() => {
+    rafRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [animate]);
+
+  const onMouseMove = useCallback((e: React.MouseEvent) => {
+    mouseRef.current = { x: e.clientX, y: e.clientY };
+  }, []);
+
+  const onMouseLeave = useCallback(() => {
+    mouseRef.current = { x: -9999, y: -9999 };
+  }, []);
 
   return (
     <section
@@ -91,26 +163,28 @@ export function SocialProof() {
 
         {/* Jumbled billboard */}
         <div
+          ref={containerRef}
           className="relative mx-auto"
           style={{ height: "300px", maxWidth: "960px" }}
+          onMouseMove={onMouseMove}
+          onMouseLeave={onMouseLeave}
           data-cursor="hot"
         >
-          {/* NPC cards — drifting across like a screensaver */}
+          {/* NPC cards — repelled by cursor */}
           {NPC_CARDS.map((pos, i) => (
             <div
               key={`npc-${i}`}
-              className="npc-card absolute h-[90px] w-[180px] rounded-lg border"
+              ref={(el) => { npcRefs.current[i] = el; }}
+              className="absolute h-[90px] w-[180px] rounded-lg border will-change-transform"
               style={{
                 top: pos.top,
                 left: pos.left,
                 zIndex: pos.z,
+                transform: `rotate(${pos.rotate}deg)`,
                 background: "var(--color-paper)",
                 borderColor: "var(--color-paper-3)",
                 opacity: 0.4,
-                animationDuration: `${18 + i * 3}s`,
-                animationDelay: `${i * -2}s`,
-                // @ts-expect-error CSS custom property
-                "--npc-rotate": `${pos.rotate}deg`,
+                transition: "none",
               }}
             >
               <div className="p-3">
@@ -192,7 +266,6 @@ export function SocialProof() {
           <CredItem value="₹840 Cr" label="Tracked / month" />
         </div>
       </div>
-      <NpcStyles />
     </section>
   );
 }
@@ -209,35 +282,5 @@ function CredItem({ value, label }: { value: string; label: string }) {
 function Dot() {
   return (
     <span aria-hidden className="hidden size-1 rounded-full md:inline-block" style={{ background: "var(--color-paper-3)" }} />
-  );
-}
-
-function NpcStyles() {
-  return (
-    <style>{`
-      .npc-card {
-        animation: npc-drift linear infinite;
-      }
-      @keyframes npc-drift {
-        0% {
-          transform: translate(0, 0) rotate(var(--npc-rotate));
-        }
-        25% {
-          transform: translate(40px, -30px) rotate(calc(var(--npc-rotate) + 3deg));
-        }
-        50% {
-          transform: translate(-20px, -50px) rotate(calc(var(--npc-rotate) - 2deg));
-        }
-        75% {
-          transform: translate(-40px, -20px) rotate(calc(var(--npc-rotate) + 4deg));
-        }
-        100% {
-          transform: translate(0, 0) rotate(var(--npc-rotate));
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .npc-card { animation: none; }
-      }
-    `}</style>
   );
 }
