@@ -171,10 +171,16 @@ export function Newsletter() {
               <button
                 type="submit"
                 disabled={state === "submitting"}
-                className="inline-flex h-12 items-center justify-center rounded-md px-6 text-[13px] font-medium transition-colors duration-200 hover:bg-[color:var(--color-green-deep)] active:scale-[0.98] disabled:opacity-70"
+                className="inline-flex h-12 items-center justify-center rounded-md px-6 text-[13px] font-medium transition-colors duration-200 active:scale-[0.98] disabled:opacity-70"
                 style={{
                   background: "var(--color-ink)",
                   color: "var(--color-paper)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "var(--color-green-deep)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "var(--color-ink)";
                 }}
               >
                 {state === "submitting" ? "Joining…" : "Get the newsletter"}

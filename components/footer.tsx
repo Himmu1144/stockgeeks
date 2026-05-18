@@ -9,14 +9,22 @@ export function Footer() {
         style={{ maxWidth: "var(--container-max)" }}
       >
         <div>
-          <div
-            className="text-[22px] tracking-[-0.02em]"
-            style={{
-              fontFamily: "var(--font-serif)",
-              color: "var(--color-paper)",
-            }}
-          >
-            Stock<span style={{ color: "var(--color-green)" }}>Geeks</span>
+          <div className="flex items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden>
+              <path
+                d="M5 8 L11.5 19 L14 15.5 L16.5 19 L23 8"
+                stroke="var(--color-green-deep)"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span
+              className="text-[15px] font-bold tracking-[0.06em]"
+              style={{ color: "var(--color-paper)" }}
+            >
+              STOCK<span style={{ color: "var(--color-green-deep)" }}>GEEKS</span>
+            </span>
           </div>
           <p
             className="mt-3 max-w-xs text-[12.5px] font-light leading-[1.65]"
@@ -28,14 +36,14 @@ export function Footer() {
           <div
             className="mt-4 inline-flex items-center gap-2 text-[10.5px]"
             style={{
-              color: "var(--color-green)",
+              color: "var(--color-green-deep)",
               fontFamily: "var(--font-mono)",
             }}
           >
             <span
               className="size-1.5 rounded-full"
               style={{
-                background: "var(--color-green)",
+                background: "var(--color-green-deep)",
                 animation: "pulse-dot 2s ease-in-out infinite",
               }}
             />
